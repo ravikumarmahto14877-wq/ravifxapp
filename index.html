@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravifx - Learning App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #1a1a2e; color: white; }
+        .app-header { background: linear-gradient(to right, #007BFF, #00B4D8); padding: 15px 20px; font-size: 22px; font-weight: bold; }
+        .stats-box { background-color: #16213e; margin: 15px; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #0f3460; }
+        .stats-title { font-size: 20px; font-weight: bold; color: #FFD700; display: flex; align-items: center; gap: 10px; }
+        .coin-box { background-color: #0f3460; padding: 5px 15px; border-radius: 8px; font-weight: bold; }
+        .lesson-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 15px 20px 15px; }
+        .lesson-btn { padding: 20px 10px; border: none; border-radius: 15px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .lesson-btn:active { transform: scale(0.95); }
+        .icon { font-size: 18px; }
+        .video-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.95); z-index: 1000; flex-direction: column; justify-content: center; align-items: center; }
+        .video-container { width: 95%; max-width: 800px; aspect-ratio: 16/9; background: black; position: relative; }
+        iframe, video { width: 100%; height: 100%; border: none; }
+        .close-btn { margin-top: 20px; padding: 10px 30px; background-color: #ff4757; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="app-header">Ravifx</div>
+    <div class="stats-box">
+        <div class="stats-title">🧠 Ravifx ⚡</div>
+        <div class="coin-box">💎 20</div>
+    </div>
+    <div class="lesson-grid" id="grid-container"></div>
+    <div class="video-modal" id="videoModal">
+        <div class="video-container" id="videoPlayerContainer"></div>
+        <button class="close-btn" onclick="closeVideo()">Close Video</button>
+    </div>
+    <script>
+        const lessons = [
+            { id: 1, title: "LESSON 1", color: "#FFC107", type: "yt", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { id: 2, title: "LESSON 2", color: "#2196F3", type: "mp4", url: "https://www.w3schools.com/html/mov_bbb.mp4" },
+            { id: 3, title: "LESSON 3", color: "#9C27B0", type: "yt", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { id: 4, title: "LESSON 4", color: "#E91E63", type: "mp4", url: "https://www.w3schools.com/html/mov_bbb.mp4" },
+            { id: 5, title: "LESSON 5", color: "#009688", type: "yt", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { id: 6, title: "LESSON 6", color: "#FF9800", type: "mp4", url: "https://www.w3schools.com/html/mov_bbb.mp4" },
+            { id: 7, title: "LESSON 7", color: "#F44336", type: "yt", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { id: 8, title: "LESSON 8", color: "#4CAF50", type: "mp4", url: "https://www.w3schools.com/html/mov_bbb.mp4" },
+            { id: 9, title: "LESSON 9", color: "#3F51B5", type: "yt", url: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { id: 10, title: "LESSON 10", color: "#00BCD4", type: "mp4", url: "https://www.w3schools.com/html/mov_bbb.mp4" }
+        ];
+        const gridContainer = document.getElementById('grid-container');
+        const videoModal = document.getElementById('videoModal');
+        const videoPlayerContainer = document.getElementById('videoPlayerContainer');
+        lessons.forEach(lesson => {
+            const btn = document.createElement('button');
+            btn.className = 'lesson-btn';
+            btn.style.backgroundColor = lesson.color;
+            btn.innerHTML = `<span class="icon">▶</span> ${lesson.title}`;
+            btn.onclick = () => openVideo(lesson);
+            gridContainer.appendChild(btn);
+        });
+        function openVideo(lesson) {
+            videoModal.style.display = 'flex';
+            videoPlayerContainer.innerHTML = '';
+            if (lesson.type === 'yt') {
+                const iframe = document.createElement('iframe');
+                iframe.src = lesson.url + "?autoplay=1";
+                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                iframe.allowFullscreen = true;
+                videoPlayerContainer.appendChild(iframe);
+            } else if (lesson.type === 'mp4') {
+                const video = document.createElement('video');
+                video.src = lesson.url;
+                video.controls = true;
+                video.autoplay = true;
+                videoPlayerContainer.appendChild(video);
+            }
+        }
+        function closeVideo() {
+            videoModal.style.display = 'none';
+            videoPlayerContainer.innerHTML = ''; 
+        }
+    </script>
+</body>
+</html>
